@@ -1,33 +1,33 @@
 <?php
-// 1. Fungsi konversi suhu Celcius ke Fahrenheit
-function celciusKeFahrenheit($c) {
+// Fungsi konversi suhu dari Celcius ke Fahrenheit
+function celciusKeFahrenheit(float $c): float {
     return ($c * 9 / 5) + 32;
 }
 
-// 2. Fungsi pengecekan kelulusan (batas lulus minimal 70)
-function cekKelulusan($nilai) {
+// fungsi pengecekan status kelulusan
+function cekKelulusan(int|float $nilai): string {
     if ($nilai >= 70) {
         return "Lulus";
     } else {
         return "Tidak Lulus";
     }
+
 }
-echo "<h2>Hasil Konversi Suhu (Celcius ke Fahrenheit)</h2>";
 
-$suhu_uji = [0, 25, 37, 100];
+// Pengujian Fungsi
+echo "=== Pengujian Konversi Suhu (Celcius ke Fahrenheit) ===\n";
+$dataSuhu = [0.0, 25.0, 37.0, 100.0, -10.0];
 
-foreach ($suhu_uji as $c) {
+foreach ($dataSuhu as $c) {
     $f = celciusKeFahrenheit($c);
-    echo $c . "°C = " . $f . "°F<br>";
+    echo "$c °C = $f °F\n";
 }
 
-echo "<hr>";
-echo "<h2>Hasil Pengecekan Kelulusan</h2>";
+echo "\n=== Pengujian Status Kelulusan ===\n";
+$dataNilai = [56, 69, 70.5, 85, 100];
 
-$nilai_uji = [85, 70, 69.5, 55];
-
-foreach ($nilai_uji as $nilai) {
+foreach ($dataNilai as $nilai) {
     $status = cekKelulusan($nilai);
-    echo "Nilai " . $nilai . " : <strong>" . $status . "</strong><br>";
+    echo "Nilai $nilai : $status\n";
 }
 ?>
