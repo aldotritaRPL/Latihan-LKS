@@ -36,3 +36,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['proses_kasir'])) {
 } else {
     echo "Akses langsung tidak diizinkan. Buka lewat Index.";
 }
+?>
